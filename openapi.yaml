@@ -9,7 +9,7 @@ servers:
   - url: "{origin}"
     variables:
       origin:
-        default: https://zetafly.poosd.dev
+        default: http://localhost:3000
 paths:
   /api/health:
     get:

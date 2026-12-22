@@ -61,11 +61,11 @@ See [Contributing](CONTRIBUTING.md) for contribution guidelines.
 
 ## Mobile
 
-[Mobile documentation](mobile/README.md)
+The [mobile app](mobile/README.md) requires a hosted instance. The published builds depended on the retired demo.
 
-## Deployment
+## Former production deployment
 
-Merges to `main` deploy through GitHub Actions.
+The hosted demo has been retired. [Run Zetafly locally](#installation). CI still publishes container images. The [deployment workflow](deploy/deploy.yml) and VPS configuration below are kept for reference. Replace the original domains and credentials before reuse.
 
 ### Setup
 
@@ -108,7 +108,7 @@ sudo apache2ctl configtest && sudo systemctl reload apache2
 ```
 
 For another domain, update the Apache hostnames and certificate paths, `BETTER_AUTH_URL`, the
-[deployment environment URL](.github/workflows/deploy.yml), the
+[deployment environment URL](deploy/deploy.yml), the
 [public health-check URL](scripts/deploy-remote.sh), and the
 [OpenAPI server URL](openapi.yaml).
 
