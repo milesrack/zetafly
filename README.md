@@ -61,11 +61,11 @@ See [Contributing](CONTRIBUTING.md) for contribution guidelines.
 
 ## Mobile
 
-The [mobile app](mobile/README.md) requires a hosted instance. The published builds depended on the retired demo.
+[Mobile documentation](mobile/README.md)
 
-## Former production deployment
+## Deployment
 
-The hosted demo has been retired. [Run Zetafly locally](#installation). CI still publishes container images. The [deployment workflow](deploy/deploy.yml) and VPS configuration below are kept for reference. Replace the original domains and credentials before reuse.
+To deploy automatically after CI passes on `main`, copy the [deployment workflow](deploy/deploy.yml) to `.github/workflows/`.
 
 ### Setup
 
@@ -85,6 +85,10 @@ sudo usermod -aG docker deploy
 sudo install -d -o deploy -g deploy /var/www/zetafly/releases /var/www/zetafly/shared
 sudo install -m 600 -o deploy -g deploy .env /var/www/zetafly/shared/.env
 ```
+
+Replace `poosd.dev` with your domain in the [Apache configuration](deploy/apache/zetafly.conf),
+the [deployment workflow](deploy/deploy.yml), the [health check](scripts/deploy-remote.sh),
+and the commands below, then set `BETTER_AUTH_URL` to the HTTPS origin of your app.
 
 Point the DNS names at the host, then issue the certificates:
 
@@ -106,11 +110,6 @@ sudo a2ensite zetafly
 sudo a2disconf zetafly-acme
 sudo apache2ctl configtest && sudo systemctl reload apache2
 ```
-
-For another domain, update the Apache hostnames and certificate paths, `BETTER_AUTH_URL`, the
-[deployment environment URL](deploy/deploy.yml), the
-[public health-check URL](scripts/deploy-remote.sh), and the
-[OpenAPI server URL](openapi.yaml).
 
 Add the deployment public key to `~deploy/.ssh/authorized_keys`, then in GitHub's `production` environment, set:
 
