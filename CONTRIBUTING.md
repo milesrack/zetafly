@@ -48,7 +48,7 @@ For HTTP regression tests, construct `createApp` with test dependencies and list
 
 Use [Conventional Commits](https://www.conventionalcommits.org/), for example `fix: preserve playback position`. Open pull requests against `main`, link the related issue, and describe how you tested the change. Include screenshots for visible UI changes.
 
-Pull requests must pass CI before merging to `main`, where the release workflow publishes and deploys the app.
+Pull requests must pass CI before merging to `main`, where CI publishes the container image.
 
 ## Issues
 
