@@ -210,8 +210,7 @@ Upload `output/model/weights.npz` in **Settings → Weights**.
 
 ## API
 
-- [OpenAPI definition](openapi.yaml)
-- [SwaggerHub](https://app.swaggerhub.com/apis-docs/poosd-56a/zetafly)
+[OpenAPI definition](openapi.yaml)
 
 ## AI Assistance Disclosure
 
